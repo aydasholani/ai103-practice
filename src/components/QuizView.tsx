@@ -1,4 +1,4 @@
-import { DOMAIN_META, questionLearnUrl } from "../constants/domains";
+import type { CourseDomain } from "../constants/courses";
 import type { Answers, Question, QuestionPerformance, QuestionStatus } from "../types/quiz";
 import { answerIsCorrect, isAnswered } from "../utils/quiz";
 import { Brand } from "./Brand";
@@ -9,12 +9,15 @@ import { QuestionSupportingContent } from "./QuestionSupportingContent";
 
 type QuizViewProps = {
   question: Question;
+  domain?: CourseDomain;
+  learnUrl?: string;
   index: number;
   total: number;
   answers: Answers;
   submitted: boolean;
   onAnswer: (key: string, value: string | string[]) => void;
   onSubmit: () => void;
+  onRecall: (correct: boolean) => void;
   onNext: () => void;
   onExit: () => void;
   status: QuestionStatus;
@@ -23,7 +26,8 @@ type QuizViewProps = {
 
 export function QuizView(props: QuizViewProps) {
   const { question, index, total, answers, submitted } = props;
-  const correct = submitted && answerIsCorrect(question, answers);
+  const isRecall = question.type === "recall";
+  const correct = submitted && (isRecall ? answers.recall === "Recalled" : answerIsCorrect(question, answers));
 
   return (
     <main className="app-shell quiz-shell">
@@ -38,8 +42,8 @@ export function QuizView(props: QuizViewProps) {
 
       <section className={`question-wrap ${question.caseStudy ? "case-question-wrap" : ""}`}>
         <div className="question-meta">
-          <span className={`domain-pill ${DOMAIN_META[question.category]?.tone ?? "blue"}`}>
-            {DOMAIN_META[question.category]?.short}
+          <span className={`domain-pill ${props.domain?.tone ?? "blue"}`}>
+            {props.domain?.short ?? question.category}
           </span>
           <span>{question.subcategory}</span>
         </div>
@@ -62,6 +66,7 @@ export function QuizView(props: QuizViewProps) {
           <div className="question-number">Question {question.id}</div>
           <h1 className="question-text preserve-text">{question.question}</h1>
 
+          {question.sourceNote && <p className="subtle">{question.sourceNote}</p>}
           <QuestionSupportingContent question={question} />
 
           {question.media?.map((media) => (
@@ -125,7 +130,16 @@ export function QuizView(props: QuizViewProps) {
             />
           ))}
 
-          {submitted && (
+          {isRecall && <details className="context-box" key={question.id} open={submitted || undefined}>
+            <summary>Show source answer</summary>
+            <div className="preserve-text">{question.recallAnswer}</div>
+            {!submitted && <div className="review-actions">
+              <button className="secondary-button" onClick={() => props.onRecall(false)}>Needs practice</button>
+              <button className="primary-button" onClick={() => props.onRecall(true)}>I recalled it</button>
+            </div>}
+          </details>}
+
+          {submitted && !isRecall && (
             <div className={`feedback ${correct ? "success" : "error"}`}>
               <span className="feedback-icon">{correct ? "✓" : "×"}</span>
               <div>
@@ -147,7 +161,7 @@ export function QuizView(props: QuizViewProps) {
                   ? "3 correct answers in a row with at least 70% total accuracy."
                   : `${props.performance?.correctStreak ?? 0}/3 correct answers in a row.`}</span>
               </div>
-              {!correct && <a className="learn-link" href={questionLearnUrl(question)} target="_blank" rel="noreferrer">Study this topic on Microsoft Learn ↗</a>}
+              {!correct && props.learnUrl && <a className="learn-link" href={props.learnUrl} target="_blank" rel="noreferrer">Study this topic ↗</a>}
             </section>
           )}
 
@@ -167,7 +181,7 @@ export function QuizView(props: QuizViewProps) {
           )}
 
           <div className="question-actions">
-            {!submitted ? (
+            {!submitted ? !isRecall && (
               <button
                 className="primary-button"
                 disabled={!isAnswered(question, answers)}

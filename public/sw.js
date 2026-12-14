@@ -1,10 +1,11 @@
-const CACHE_NAME = "ai103-practice-v1";
+const CACHE_NAME = "ai103-practice-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./questions.json",
   "./concept-bank.json",
+  "./courses/dp-600/questions.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-512-maskable.png"

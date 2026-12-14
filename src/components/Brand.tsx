@@ -7,7 +7,7 @@ export function Brand({ asButton = false, onClick }: BrandProps) {
   const content = (
     <>
       <span className="brand-mark">A</span>
-      <span>AI-103 Practice</span>
+      <span>Exam Practice</span>
     </>
   );
 

@@ -13,10 +13,12 @@ type ConceptAttemptRow = {
   is_correct: boolean;
 };
 
-export async function loadConceptPerformance(): Promise<ConceptPerformance[]> {
+export async function loadConceptPerformance(userId: string, courseId: string): Promise<ConceptPerformance[]> {
   const { data, error } = await supabase
     .from("concept_attempts")
     .select("concept_key, is_correct")
+    .eq("user_id", userId)
+    .eq("course_id", courseId)
     .order("answered_at", { ascending: true });
   if (error) throw error;
 
@@ -40,12 +42,14 @@ export async function loadConceptPerformance(): Promise<ConceptPerformance[]> {
 
 export async function saveConceptAttempts(
   userId: string,
+  courseId: string,
   category: string,
   attempts: { concept: { term: string }; isCorrect: boolean }[],
 ) {
   if (!attempts.length) return;
   const { error } = await supabase.from("concept_attempts").insert(attempts.map((attempt) => ({
     user_id: userId,
+    course_id: courseId,
     concept_key: attempt.concept.term.trim().toLowerCase(),
     term: attempt.concept.term,
     category,

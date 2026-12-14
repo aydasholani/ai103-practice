@@ -78,7 +78,7 @@ function updateLocalPerformance(
   return [...next.values()];
 }
 
-export function ConceptQuizView({ userId, onHome }: { userId: string; onHome: () => void }) {
+export function ConceptQuizView({ userId, courseId, bankPath, onHome }: { userId: string; courseId: string; bankPath: string; onHome: () => void }) {
   const [groups, setGroups] = useState<ConceptGroup[]>([]);
   const [roundSize, setRoundSize] = useState<ConceptRoundSize>(10);
   const [round, setRound] = useState<ConceptGroup[]>([]);
@@ -98,18 +98,18 @@ export function ConceptQuizView({ userId, onHome }: { userId: string; onHome: ()
   const [progressError, setProgressError] = useState("");
 
   useEffect(() => {
-    fetch("./concept-bank.json")
+    fetch(import.meta.env.BASE_URL + bankPath)
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("Concept bank unavailable")))
       .then((bank: ConceptBank) => setGroups(bank.groups))
       .catch(() => setProgressError("The concept bank could not be loaded."))
       .finally(() => setLoading(false));
-  }, []);
+  }, [bankPath]);
 
   useEffect(() => {
-    loadConceptPerformance().then(setPerformance).catch(() => {
-      setProgressError("Concept progress is not available yet. Run supabase/concept_attempts.sql in Supabase.");
+    loadConceptPerformance(userId, courseId).then(setPerformance).catch(() => {
+      setProgressError("Concept progress is not available yet. Refresh to try again.");
     });
-  }, []);
+  }, [userId, courseId]);
 
   const performanceMap = useMemo(
     () => new Map(performance.map((item) => [item.conceptKey, item])),
@@ -196,7 +196,7 @@ export function ConceptQuizView({ userId, onHome }: { userId: string; onHome: ()
     setCorrectCount((value) => value + newlyCorrect);
     setAnsweredCount((value) => value + conceptResults.length);
     setPerformance((items) => updateLocalPerformance(items, conceptResults));
-    saveConceptAttempts(userId, current.domain, conceptResults).catch(() => {
+    saveConceptAttempts(userId, courseId, current.domain, conceptResults).catch(() => {
       setProgressError("The answers could not be saved to concept progress.");
     });
     setSubmitted(true);

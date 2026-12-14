@@ -41,6 +41,7 @@ export function ExamResultView({ questions, answers, score, maximumScore, onRetr
               <div className="review-body">
                 <h3 className="preserve-text">{question.question}</h3>
                 <QuestionSupportingContent question={question} />
+                {question.media?.map((media) => <img className="question-image" key={media.src} src={media.src} alt={media.alt} />)}
                 {(question.type === "single" || question.type === "multiple") && <div className="answer-list">
                   {question.options?.map((option) => {
                     const selected = (questionAnswers.main ?? []).includes(option.id);

@@ -50,7 +50,7 @@ export function CodeAnswerTemplate({ question, answers, submitted, onAnswer }: {
       if (interaction.type !== "dropdown") return null;
       const selected = interaction.options.find((option) => option.id === answers[interaction.id]);
       const correct = interaction.options.find((option) => option.id === interaction.correctAnswer);
-      return <p key={interaction.id}><strong>{interaction.prompt}:</strong> {selected?.explanation ?? correct?.explanation}</p>;
+      return <p key={interaction.id}><strong>{interaction.prompt}:</strong> {correct?.text}{selected?.explanation && ` — ${selected.explanation}`}</p>;
     })}{(question.interactions ?? []).flatMap((interaction) => {
       if (interaction.type !== "drag_drop") return [];
       return interaction.targets.map((target) => <p key={target.id}><strong>{target.prompt}:</strong> {target.explanation}</p>);

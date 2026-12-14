@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { DOMAIN_META } from "../constants/domains";
+import type { CourseDomain } from "../constants/courses";
 import type { Answers, ExamAnswers, Question } from "../types/quiz";
 import { isAnswered } from "../utils/quiz";
 import { Brand } from "./Brand";
@@ -8,10 +8,10 @@ import { CaseStudyPanel } from "./CaseStudyPanel";
 import { CodeAnswerTemplate } from "./CodeAnswerTemplate";
 import { QuestionSupportingContent } from "./QuestionSupportingContent";
 
-const EXAM_SECONDS = 100 * 60;
-
 type ExamViewProps = {
   question: Question;
+  domain?: CourseDomain;
+  durationMinutes: number;
   questions: Question[];
   index: number;
   answers: Answers;
@@ -32,7 +32,7 @@ function formatTime(seconds: number) {
 }
 
 export function ExamView(props: ExamViewProps) {
-  const [secondsLeft, setSecondsLeft] = useState(EXAM_SECONDS);
+  const [secondsLeft, setSecondsLeft] = useState(props.durationMinutes * 60);
   const [committedLockedIds, setCommittedLockedIds] = useState<number[]>([]);
   const [completedCaseIds, setCompletedCaseIds] = useState<string[]>([]);
   const [reviewingCase, setReviewingCase] = useState(false);
@@ -159,7 +159,7 @@ export function ExamView(props: ExamViewProps) {
 
         <section className="exam-question-area">
           <div className="question-meta">
-            <span className={`domain-pill ${DOMAIN_META[question.category]?.tone ?? "blue"}`}>{DOMAIN_META[question.category]?.short}</span>
+            <span className={`domain-pill ${props.domain?.tone ?? "blue"}`}>{props.domain?.short ?? question.category}</span>
             <span>Question {index + 1} of {questions.length}</span>
           </div>
           <div className={question.caseStudy ? "case-study-question-layout" : ""}>

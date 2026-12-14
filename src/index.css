@@ -25,6 +25,9 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: #fff; background: linear-gradient(145deg, #216cf4, #123fa4); font-size: 15px; }
 .question-total, .subtle { color: var(--muted); font-size: 13px; }
 .account-menu { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 12px; }
+.course-picker { padding: 14px clamp(24px, 8vw, 132px); border-bottom: 1px solid var(--line); }
+.course-picker .select-label { width: min(100%, 300px); }
+.course-modes { min-width: 0; margin: 0; padding: 0; border: 0; }
 .hero { min-height: 420px; padding: 76px clamp(24px, 8vw, 132px); display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 70px; color: #fff; background: radial-gradient(circle at 82% 15%, #2b6dce 0, transparent 29%), linear-gradient(125deg, #0b1d3a 0%, #10376d 58%, #0d4b91 100%); }
 .hero-copy { max-width: 720px; }
 .eyebrow { display: inline-block; margin-bottom: 12px; color: #3d73d9; font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }

@@ -1,10 +1,16 @@
-import { AI103_COURSE_URL, AI103_STUDY_GUIDE_URL, DOMAIN_META } from "../constants/domains";
+import type { Course, CourseDomain } from "../constants/courses";
 import type { HistoryItem, Question, QuestionCount, QuestionFormat, QuestionPerformance, StudyProgress } from "../types/quiz";
 import { getQuestionStatus } from "../utils/questionStatus";
 import { matchesQuestionFormat } from "../utils/questionFormat";
-import { Brand } from "./Brand";
 
 type HomeViewProps = {
+  course: Course;
+  domains: Record<string, CourseDomain>;
+  questionsLoading: boolean;
+  examQuestionCount: number;
+  questionsError: boolean;
+  progressLoading: boolean;
+  progressError: boolean;
   questions: Question[];
   history: HistoryItem[];
   selectedDomain: string;
@@ -18,8 +24,6 @@ type HomeViewProps = {
   onStartAllQuestions: () => void;
   onStartExam: () => void;
   onStartConcepts: () => void;
-  userEmail: string;
-  onSignOut: () => void;
   masteredQuestionIds: number[];
   questionPerformance: QuestionPerformance[];
   studyProgress: StudyProgress[];
@@ -38,6 +42,7 @@ const QUESTION_COUNTS: { value: QuestionCount; label: string }[] = [
 
 const QUESTION_FORMATS: { value: QuestionFormat; label: string }[] = [
   { value: "all", label: "All formats" },
+  { value: "recall", label: "Recall cards" },
   { value: "single", label: "Single choice" },
   { value: "multiple", label: "Multiple choice" },
   { value: "dropdown", label: "Dropdown" },
@@ -49,6 +54,13 @@ const QUESTION_FORMATS: { value: QuestionFormat; label: string }[] = [
 ];
 
 export function HomeView({
+  course,
+  domains: domainMeta,
+  questionsLoading,
+  examQuestionCount,
+  questionsError,
+  progressLoading,
+  progressError,
   questions,
   history,
   selectedDomain,
@@ -62,8 +74,6 @@ export function HomeView({
   onStartAllQuestions,
   onStartExam,
   onStartConcepts,
-  userEmail,
-  onSignOut,
   masteredQuestionIds,
   questionPerformance,
   studyProgress,
@@ -82,7 +92,7 @@ export function HomeView({
   const newCount = filteredQuestions.filter((question) => statusOf(question) === "new").length;
   const weakCount = filteredQuestions.filter((question) => statusOf(question) === "needs_practice").length;
   const masteredCount = filteredQuestions.filter((question) => masteredSet.has(question.id)).length;
-  const domains = Object.keys(DOMAIN_META).map((name) => {
+  const domains = Object.entries(domainMeta).map(([name, meta]) => {
     const domainQuestions = filteredQuestions.filter((question) => question.category === name);
     const mastered = domainQuestions.filter((question) => masteredSet.has(question.id)).length;
     const needsPractice = domainQuestions.filter((question) => statusOf(question) === "needs_practice").length;
@@ -99,7 +109,7 @@ export function HomeView({
       needsPractice,
       count,
       accuracy: maximumPoints ? Math.round((earnedPoints / maximumPoints) * 100) : null,
-      ...DOMAIN_META[name],
+      ...meta,
     };
   });
   const selectedDomainRemaining = domains.find((domain) => domain.name === selectedDomain)?.count ?? 0;
@@ -127,27 +137,19 @@ export function HomeView({
     <label className="select-label">
       Question format
       <select value={questionFormat} onChange={(event) => onQuestionFormatChange(event.target.value as QuestionFormat)}>
-        {QUESTION_FORMATS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+        {QUESTION_FORMATS.filter((option) => option.value !== "recall" || questions.some((question) => question.type === "recall")).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
     </label>
   );
 
   return (
     <main className="app-shell">
-      <header className="topbar">
-        <Brand />
-        <div className="account-menu">
-          <span>{userEmail}</span>
-          <button className="text-button" onClick={onSignOut}>Sign out</button>
-        </div>
-      </header>
-
       <section className="hero">
         <div className="hero-copy">
-          <span className="eyebrow">Microsoft Azure certification</span>
-          <h1>Prepare for AI-103 with focused practice.</h1>
+          <span className="eyebrow">{course.provider} certification</span>
+          <h1>Prepare for {course.label} with focused practice.</h1>
           <p>
-            Work through exam-style questions across every official domain.
+            Work through exam-style questions by topic.
             Check each answer instantly and sync your progress across devices.
           </p>
           <div className="hero-stats">
@@ -157,10 +159,9 @@ export function HomeView({
           </div>
         </div>
         <div className="exam-card">
-          <span className="azure-badge">AZURE</span>
           <div>
-            <small>Certification exam</small><strong>AI-103</strong>
-            <p>Azure AI Apps and Agents Developer Associate</p>
+            <small>Certification exam</small><strong>{course.label}</strong>
+            <p>{course.title}</p>
           </div>
         </div>
       </section>
@@ -170,13 +171,17 @@ export function HomeView({
           <span className="eyebrow">Start practicing</span>
           <h2>Choose your study mode</h2>
         </div>
+        {(questionsLoading || progressLoading) && <p role="status">Loading course questions and progress…</p>}
+        {questionsError && <p role="alert">The question bank could not be loaded. Refresh to try again.</p>}
+        {progressError && <p role="alert">Some saved progress could not be loaded. Refresh to try again.</p>}
+        {!questionsLoading && !questionsError && !questions.length && <p>No practice questions are available for this course yet.</p>}
         <div className="practice-filters">{formatSelect}<span>{filteredQuestions.length} questions match this format</span></div>
-        <div className="mode-grid">
-          <article className="mode-card concept-mode-card">
+        <fieldset className="mode-grid course-modes" aria-label="Study modes" disabled={progressLoading}>
+          {course.conceptBankPath && <article className="mode-card concept-mode-card">
             <div className="mode-icon concept-icon">⇄</div>
             <span className="card-kicker concept-kicker">Learn concepts</span>
             <h3>Concept matching</h3>
-            <p>Match Azure terms with what they do and when they should be used.</p>
+            <p>Match key terms with what they do and when they should be used.</p>
             <div className="mode-detail"><span>Format</span><strong>Drag and drop</strong></div>
             <div className="mode-detail"><span>Concept bank</span><strong>Curated concepts and code</strong></div>
             <div className="mode-detail"><span>Questions</span><strong>10 per round</strong></div>
@@ -184,7 +189,7 @@ export function HomeView({
             <button className="primary-button full concept-button" onClick={onStartConcepts}>
               Learn concepts <span>→</span>
             </button>
-          </article>
+          </article>}
           {newCount > 0 && <article className="mode-card featured">
             <div className="mode-icon">✦</div>
             <span className="card-kicker">Recommended</span>
@@ -249,31 +254,31 @@ export function HomeView({
             </button>
           </article>
 
-          <article className="mode-card exam-mode-card">
+          {course.exam && <article className="mode-card exam-mode-card">
             <div className="mode-icon exam-icon">◷</div>
             <span className="card-kicker exam-kicker">Exam simulation</span>
             <h3>Exam mode</h3>
             <p>Simulate a full exam without feedback until you submit.</p>
-            <div className="mode-detail"><span>Questions</span><strong>60 weighted</strong></div>
-            <div className="mode-detail"><span>Domain mix</span><strong>Official weighting</strong></div>
-            <div className="mode-detail"><span>Time limit</span><strong>100 minutes</strong></div>
+            <div className="mode-detail"><span>Questions</span><strong>{course.exam.count}{course.exam.domainWeights ? " weighted" : ""}</strong></div>
+            <div className="mode-detail"><span>Domain mix</span><strong>{course.exam.domainWeights ? "Weighted by domain" : "Mixed domains"}</strong></div>
+            <div className="mode-detail"><span>Time limit</span><strong>{course.exam.minutes} minutes</strong></div>
             <div className="mode-detail"><span>Practice target</span><strong>80%</strong></div>
             <button
               className="primary-button full exam-button"
-              disabled={questions.length < 60}
+              disabled={examQuestionCount < course.exam.count}
               onClick={onStartExam}
             >
               Start exam <span>→</span>
             </button>
-          </article>
+          </article>}
 
-        </div>
+        </fieldset>
       </section>
 
       <section className="domains-section">
         <div className="section-heading row">
-          <div><span className="eyebrow">Exam coverage</span><h2>Five official domains</h2></div>
-          <span className="subtle">Based on the April 2026 skills outline</span>
+          <div><span className="eyebrow">Exam coverage</span><h2>Study domains</h2></div>
+          {course.coverageNote && <span className="subtle">{course.coverageNote}</span>}
         </div>
         <div className="domain-list">
           {domains.map((domain, index) => (
@@ -281,9 +286,9 @@ export function HomeView({
               className="domain-row"
               onClick={() => onStart(domain.name)}
               key={domain.name}
-              disabled={domain.count === 0}
+              disabled={progressLoading || domain.count === 0}
             >
-              <span className={`domain-number ${domain.tone}`}>0{index + 1}</span>
+              <span className={`domain-number ${domain.tone ?? "blue"}`}>0{index + 1}</span>
               <span className="domain-name">
                 <strong>{domain.name}</strong>
                 <small>{domain.count} new · {domain.needsPractice} needs practice · {domain.mastered} mastered</small>
@@ -303,21 +308,23 @@ export function HomeView({
           {domains.filter((domain) => domain.accuracy !== null).sort((a, b) => (a.accuracy ?? 0) - (b.accuracy ?? 0)).map((domain) => <article className="insight-card" key={domain.name}>
             <span>{domain.short}</span><strong>{domain.accuracy}%</strong>
             <button className="secondary-button" disabled={domain.needsPractice === 0} onClick={() => onStartDomainReview(domain.name)}>Practice this area ({domain.needsPractice})</button>
-            <a href={domain.learnUrl} target="_blank" rel="noreferrer">Microsoft Learn ↗</a>
+            {domain.learnUrl && <a href={domain.learnUrl} target="_blank" rel="noreferrer">Study this domain ↗</a>}
           </article>)}
         </div>
         <div className="review-actions">
-          <button className="secondary-button" disabled={!filteredQuestions.length} onClick={onStartAllQuestions}>All questions ({filteredQuestions.length})</button>
+          <button className="secondary-button" disabled={progressLoading || !filteredQuestions.length} onClick={onStartAllQuestions}>All questions ({filteredQuestions.length})</button>
           <button className="secondary-button" disabled={!mistakeCount} onClick={onOpenMistakes}>Mistake review ({mistakeCount})</button>
           <button className="secondary-button" disabled={!dueCount} onClick={onStartDueReview}>Due for review ({dueCount})</button>
           <button className="secondary-button" disabled={!masteredCount} onClick={onStartMasteredReview}>Review mastered ({masteredCount})</button>
         </div>
       </section>
 
-      <section className="resources-section">
+      {course.resources?.length && <section className="resources-section">
         <div className="section-heading"><span className="eyebrow">Official resources</span><h2>Microsoft Learn</h2></div>
-        <div className="resource-links"><a href={AI103_COURSE_URL} target="_blank" rel="noreferrer">AI-103 course ↗</a><a href={AI103_STUDY_GUIDE_URL} target="_blank" rel="noreferrer">Official study guide ↗</a></div>
-      </section>
+        <div className="resource-links">
+          {course.resources.map(({ label, url }) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}
+        </div>
+      </section>}
 
       <section className="history-section">
         <div className="section-heading">
@@ -339,7 +346,7 @@ export function HomeView({
       </section>
 
       <footer>
-        <span>AI-103 Exam Practice</span>
+        <span>Exam Practice</span>
         <span>Independent study tool · Not affiliated with Microsoft</span>
       </footer>
     </main>
