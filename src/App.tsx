@@ -100,7 +100,7 @@ function CourseStudy({ course, userId, view, setView }: {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedDomain, setSelectedDomain] = useState("");
   const [questionCount, setQuestionCount] = useState<QuestionCount>("25");
-  const [questionFormat, setQuestionFormat] = useState<QuestionFormat>("all");
+  const [questionFormat, setQuestionFormat] = useState<QuestionFormat>(course.defaultQuestionFormat ?? "all");
   const [quiz, setQuiz] = useState<Question[]>([]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
