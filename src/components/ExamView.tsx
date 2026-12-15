@@ -170,7 +170,7 @@ export function ExamView(props: ExamViewProps) {
               size={question.caseStudy.size}
             />
           )}
-          <article className="question-card">
+          <article className="question-card" key={question.id}>
             {question.caseStudy && <div className="case-section-notice"><strong>Case study · Question {question.caseStudy.position} of {question.caseStudy.size}</strong><span>You can review questions in this case until you finish the section. You cannot return after leaving it.</span></div>}
             {reviewingCase && caseId && <section className="case-review-screen"><span className="eyebrow">Case study review</span><h2>Review your answers</h2><p>You can return to any question in this case before finishing the section.</p><div className="case-review-grid">{caseIndexes.map((itemIndex) => {
               const item = questions[itemIndex];
