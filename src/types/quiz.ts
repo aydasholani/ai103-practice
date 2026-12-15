@@ -94,7 +94,7 @@ export type HistoryItem = {
 };
 export type View = "home" | "quiz" | "result" | "exam" | "exam-result" | "mistakes" | "concepts";
 export type QuestionCount = "10" | "25" | "50" | "all";
-export type QuestionFormat = "all" | "recall" | "single" | "multiple" | "dropdown" | "drag_drop" | "yes_no_table" | "hotspot" | "case_study" | "solution_set";
+export type QuestionFormat = "all" | "graded" | "recall" | "single" | "multiple" | "dropdown" | "drag_drop" | "yes_no_table" | "hotspot" | "case_study" | "solution_set";
 export type ExamAnswers = Record<number, Answers>;
 
 export type QuestionPerformance = {

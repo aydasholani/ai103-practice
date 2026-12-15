@@ -42,6 +42,7 @@ const QUESTION_COUNTS: { value: QuestionCount; label: string }[] = [
 
 const QUESTION_FORMATS: { value: QuestionFormat; label: string }[] = [
   { value: "all", label: "All formats" },
+  { value: "graded", label: "Automatically graded" },
   { value: "recall", label: "Recall cards" },
   { value: "single", label: "Single choice" },
   { value: "multiple", label: "Multiple choice" },
@@ -113,6 +114,7 @@ export function HomeView({
     };
   });
   const selectedDomainRemaining = domains.find((domain) => domain.name === selectedDomain)?.count ?? 0;
+  const hasRecallCards = questions.some((question) => question.type === "recall");
   const filteredIds = new Set(filteredQuestions.map((question) => question.id));
   const dueCount = studyProgress.filter((item) => filteredIds.has(item.questionId) && item.nextReviewAt && new Date(item.nextReviewAt) <= new Date()).length;
   const mistakeCount = studyProgress.filter((item) => filteredIds.has(item.questionId) && !item.wasCorrect).length;
@@ -137,7 +139,10 @@ export function HomeView({
     <label className="select-label">
       Question format
       <select value={questionFormat} onChange={(event) => onQuestionFormatChange(event.target.value as QuestionFormat)}>
-        {QUESTION_FORMATS.filter((option) => option.value !== "recall" || questions.some((question) => question.type === "recall")).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+        {QUESTION_FORMATS.filter(({ value }) => (
+          (value !== "graded" || course.defaultQuestionFormat === "graded" || hasRecallCards)
+          && (value !== "recall" || hasRecallCards)
+        )).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
     </label>
   );

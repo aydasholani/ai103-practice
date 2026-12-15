@@ -3613,9 +3613,34 @@
     "id": 124,
     "category": "Prepare data",
     "subcategory": "Lakehouses",
-    "question": "You have an Amazon Web Services (AWS) subscription that contains an Amazon Simple Storage Service (Amazon S3) bucket named bucket1.\nYou have a Fabric tenant that contains a lakehouse named LH1.\nIn LH1, you plan to create a OneLake shortcut to bucket1.\nYou need to configure authentication for the connection.\nWhich two values should you provide? Each correct answer presents part of the solution.",
-    "type": "recall",
-    "recallAnswer": "the secret access key\nthe access key ID"
+    "question": "You have an Amazon Web Services (AWS) subscription that contains an Amazon Simple Storage Service (Amazon S3) bucket named bucket1.\nYou have a Fabric tenant that contains a lakehouse named LH1.\nIn LH1, you plan to create a OneLake shortcut to bucket1.\nYou need to configure the connection using an AWS IAM user's access keys.\nWhich two values should you provide? Each correct answer presents part of the solution.",
+    "type": "multiple",
+    "options": [
+      {
+        "id": "A",
+        "text": "The AWS account ID",
+        "explanation": "The account ID identifies the AWS account. It is not a credential for this connection."
+      },
+      {
+        "id": "B",
+        "text": "The secret access key",
+        "explanation": "The secret access key is paired with the access key ID to authenticate requests."
+      },
+      {
+        "id": "C",
+        "text": "The IAM role ARN",
+        "explanation": "A role ARN identifies a role. It is not part of an IAM user's access-key pair."
+      },
+      {
+        "id": "D",
+        "text": "The access key ID",
+        "explanation": "The access key ID identifies the key paired with the secret access key."
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ]
   },
   {
     "id": 125,
