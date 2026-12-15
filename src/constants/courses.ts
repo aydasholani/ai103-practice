@@ -54,6 +54,7 @@ export const COURSES: readonly Course[] = [
     title: "Fabric Analytics Engineer Associate",
     provider: "Microsoft Fabric",
     questionsPath: "courses/dp-600/questions.json",
+    conceptBankPath: "courses/dp-600/concept-bank.json",
     domains: {
       "Maintain a data analytics solution": { short: "Maintain analytics", tone: "violet" },
       "Prepare data": { short: "Prepare data", tone: "blue" },
