@@ -1,5 +1,5 @@
 import { AI103_COURSE_URL, AI103_STUDY_GUIDE_URL, DOMAIN_META, questionLearnUrl } from "./domains";
-import type { Question } from "../types/quiz";
+import type { Question, QuestionFormat } from "../types/quiz";
 
 export type CourseDomain = { short: string; tone?: string; learnUrl?: string };
 
@@ -10,6 +10,7 @@ export type Course = {
   provider: string;
   questionsPath: string;
   conceptBankPath?: string;
+  defaultQuestionFormat?: QuestionFormat;
   domains?: Record<string, CourseDomain>;
   coverageNote?: string;
   resources?: { label: string; url: string }[];
@@ -55,6 +56,7 @@ export const COURSES: readonly Course[] = [
     provider: "Microsoft Fabric",
     questionsPath: "courses/dp-600/questions.json",
     conceptBankPath: "courses/dp-600/concept-bank.json",
+    defaultQuestionFormat: "graded",
     domains: {
       "Maintain a data analytics solution": { short: "Maintain analytics", tone: "violet" },
       "Prepare data": { short: "Prepare data", tone: "blue" },
