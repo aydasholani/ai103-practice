@@ -8,6 +8,7 @@
   --navy: #102a56;
   --green: #16845b;
   --red: #c43642;
+  --select-surface: #fff;
 }
 
 * { box-sizing: border-box; }
@@ -298,6 +299,7 @@ html[data-theme="dark"] {
   --navy: #e8eef8;
   --green: #65d3a5;
   --red: #ff8d98;
+  --select-surface: #111a28;
 }
 
 html[data-theme="dark"] body,
@@ -386,6 +388,7 @@ html[data-theme="dark"] .drag-target-row.correct-drop .drag-target,
 html[data-theme="dark"] .drag-target.correct-drop,
 html[data-theme="dark"] .answer-option.correct,
 html[data-theme="dark"] .correct-select select,
+html[data-theme="dark"] .code-answer-area select.inline-select-correct,
 html[data-theme="dark"] .feedback.success,
 html[data-theme="dark"] .status-mastered,
 html[data-theme="dark"] .mastered-button.active {
@@ -400,6 +403,7 @@ html[data-theme="dark"] .drag-target-row.wrong-drop .drag-target,
 html[data-theme="dark"] .drag-target.wrong-drop,
 html[data-theme="dark"] .answer-option.wrong,
 html[data-theme="dark"] .wrong-select select,
+html[data-theme="dark"] .code-answer-area select.inline-select-wrong,
 html[data-theme="dark"] .feedback.error,
 html[data-theme="dark"] .status-needs_practice {
   border-color: #b85f69;
@@ -493,7 +497,8 @@ html[data-theme="dark"] .theme-toggle {
     border: 1px solid var(--line);
     border-radius: 7px;
     color: var(--ink);
-    background: light-dark(#fff, #111a28);
+    /* Use the app theme explicitly; light-dark() can yield a transparent picker without a color-scheme. */
+    background: var(--select-surface);
   }
 
   select option { white-space: normal; overflow-wrap: anywhere; }
