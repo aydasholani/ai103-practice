@@ -48,6 +48,7 @@ export type Question = {
   question: string;
   recallAnswer?: string;
   sourceNote?: string;
+  sourceReferences?: { label: string; url: string }[];
   practiceOnly?: boolean;
   type: string;
   context?: string;

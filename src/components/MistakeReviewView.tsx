@@ -1,5 +1,6 @@
 import type { Question, StudyProgress } from "../types/quiz";
 import { Brand } from "./Brand";
+import { QuestionSourceNote } from "./QuestionSourceNote";
 
 export function MistakeReviewView({ questions, progress, questionLearnUrl, onPractice, onHome }: {
   questions: Question[];
@@ -25,7 +26,8 @@ export function MistakeReviewView({ questions, progress, questionLearnUrl, onPra
             <p><b>Your latest answer:</b> {Object.values(item.lastAnswers).flat().join(", ") || "No answer recorded"}</p>
             <p><b>Correct answer:</b> {question.recallAnswer || question.correctAnswers?.join(", ") || question.interactions?.map((i) => "correctAnswer" in i ? i.correctAnswer : i.type).join(", ")}</p>
             {question.options?.filter((option) => question.correctAnswers?.includes(option.id)).map((option) => <p key={option.id}><b>{option.id}.</b> {option.explanation || option.text}</p>)}
-            {learnUrl && <a className="learn-link" href={learnUrl} target="_blank" rel="noreferrer">Study this topic ↗</a>}
+            <QuestionSourceNote question={question} />
+            {learnUrl && !question.sourceReferences?.length && <a className="learn-link" href={learnUrl} target="_blank" rel="noreferrer">Study this topic ↗</a>}
           </div>
         </details>)}</div>
       </> : <div className="empty-history"><p>No mistakes recorded yet.</p></div>}

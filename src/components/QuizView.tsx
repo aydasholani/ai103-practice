@@ -6,6 +6,7 @@ import { InteractionField } from "./InteractionField";
 import { CaseStudyPanel } from "./CaseStudyPanel";
 import { CodeAnswerTemplate } from "./CodeAnswerTemplate";
 import { QuestionSupportingContent } from "./QuestionSupportingContent";
+import { QuestionSourceNote } from "./QuestionSourceNote";
 
 type QuizViewProps = {
   question: Question;
@@ -66,7 +67,7 @@ export function QuizView(props: QuizViewProps) {
           <div className="question-number">Question {question.id}</div>
           <h1 className="question-text preserve-text">{question.question}</h1>
 
-          {question.sourceNote && <p className="subtle">{question.sourceNote}</p>}
+          <QuestionSourceNote question={question} />
           <QuestionSupportingContent question={question} />
 
           {question.media?.map((media) => (
@@ -161,7 +162,7 @@ export function QuizView(props: QuizViewProps) {
                   ? "3 correct answers in a row with at least 70% total accuracy."
                   : `${props.performance?.correctStreak ?? 0}/3 correct answers in a row.`}</span>
               </div>
-              {!correct && props.learnUrl && <a className="learn-link" href={props.learnUrl} target="_blank" rel="noreferrer">Study this topic ↗</a>}
+              {!correct && props.learnUrl && !question.sourceReferences?.length && <a className="learn-link" href={props.learnUrl} target="_blank" rel="noreferrer">Study this topic ↗</a>}
             </section>
           )}
 

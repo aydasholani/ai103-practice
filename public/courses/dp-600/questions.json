@@ -8,7 +8,13 @@
     "recallAnswer": "Modify the settings of the Research division workspaces to use an Azure Repos repository.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Contoso's Research division uses several Fabric workspaces for data analytics. The team needs change history for the definitions of supported workspace items and already uses a repository in Azure DevOps. Only Research workspaces are in scope. An administrator has enabled Git integration for the tenant."
+    "context": "Contoso's Research division uses several Fabric workspaces for data analytics. The team needs change history for the definitions of supported workspace items and already uses a repository in Azure DevOps. Only Research workspaces are in scope. An administrator has enabled Git integration for the tenant.",
+    "sourceReferences": [
+      {
+        "label": "Connect a Fabric workspace to Azure Repos",
+        "url": "https://learn.microsoft.com/en-us/fabric/cicd/git-integration/git-get-started"
+      }
+    ]
   },
   {
     "id": 2,
@@ -60,7 +66,13 @@
     ],
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Contoso has several Research workspaces across two Fabric capacities. Users need to discover those workspaces as one business area. A Fabric administrator must be able to manage which workspaces belong to the group without moving them to another capacity."
+    "context": "Contoso has several Research workspaces across two Fabric capacities. Users need to discover those workspaces as one business area. A Fabric administrator must be able to manage which workspaces belong to the group without moving them to another capacity.",
+    "sourceReferences": [
+      {
+        "label": "Manage Fabric domains and assign workspaces",
+        "url": "https://learn.microsoft.com/en-us/fabric/governance/domains"
+      }
+    ]
   },
   {
     "id": 3,
@@ -71,7 +83,17 @@
     "recallAnswer": "Schedule a Fabric Data Factory pipeline to run a Dataflow Gen2. In the dataflow, read the maximum OrderID from the destination, filter the source to higher IDs, and append the new rows to the lakehouse table.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer. The pipeline service was updated to match the Fabric Dataflow Gen2 activity.",
     "practiceOnly": true,
-    "context": "The Online Sales department appends orders with increasing OrderID values to its source. Its reports use an Orders table in a Fabric lakehouse. The table already contains historical orders. Each scheduled refresh must load only orders with an OrderID greater than the highest value already in the destination."
+    "context": "The Online Sales department appends orders with increasing OrderID values to its source. Its reports use an Orders table in a Fabric lakehouse. The table already contains historical orders. Each scheduled refresh must load only orders with an OrderID greater than the highest value already in the destination.",
+    "sourceReferences": [
+      {
+        "label": "Incremental loads and watermarks",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/tutorial-incremental-copy-data-warehouse-lakehouse"
+      },
+      {
+        "label": "Run Dataflow Gen2 from a Fabric pipeline",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-activity"
+      }
+    ]
   },
   {
     "id": 4,
@@ -82,7 +104,17 @@
     "recallAnswer": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Lakehouse1 in the Research workspace contains a registered table named ResearchProduct with the Productline1 data. You are using a Spark notebook in the same workspace. Lakehouse1 has schemas disabled. Read all rows with Spark SQL using a two-part table name."
+    "context": "Lakehouse1 in the Research workspace contains a registered table named ResearchProduct with the Productline1 data. You are using a Spark notebook in the same workspace. Lakehouse1 has schemas disabled. Read all rows with Spark SQL using a two-part table name.",
+    "sourceReferences": [
+      {
+        "label": "Resolve lakehouse table names in Spark",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/troubleshoot-lakehouse"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 5,
@@ -154,7 +186,13 @@
     ],
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Contoso shares an existing lakehouse and uses a separate semantic model for reporting. Data Engineers and Data Scientists must read the lakehouse data directly in Spark notebooks. Data Analysts must create new reports from the semantic model. Each group should receive only the additional permission required for its task."
+    "context": "Contoso shares an existing lakehouse and uses a separate semantic model for reporting. Data Engineers and Data Scientists must read the lakehouse data directly in Spark notebooks. Data Analysts must create new reports from the semantic model. Each group should receive only the additional permission required for its task.",
+    "sourceReferences": [
+      {
+        "label": "Fabric item permissions for Spark and semantic models",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/share-items"
+      }
+    ]
   },
   {
     "id": 6,
@@ -299,7 +337,13 @@
     "recallAnswer": "a dataflow",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The AnalyticsPOC workspace has a lakehouse for customer data from a cloud source. The team wants a low-code tool that can connect to the source, clean and reshape the data in Power Query, and write the result to the lakehouse."
+    "context": "The AnalyticsPOC workspace has a lakehouse for customer data from a cloud source. The team wants a low-code tool that can connect to the source, clean and reshape the data in Power Query, and write the result to the lakehouse.",
+    "sourceReferences": [
+      {
+        "label": "Dataflow Gen2 lakehouse destinations",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/dataflow-gen2-data-destinations-and-managed-settings"
+      }
+    ]
   },
   {
     "id": 9,
@@ -310,7 +354,13 @@
     "recallAnswer": "a lakehouse",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The AnalyticsPOC team must retain original source files and store curated data in Delta tables. Engineers need to process the data in Spark notebooks. Analysts must query the curated tables through a SQL analytics endpoint."
+    "context": "The AnalyticsPOC team must retain original source files and store curated data in Delta tables. Engineers need to process the data in Spark notebooks. Analysts must query the curated tables through a SQL analytics endpoint.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      }
+    ]
   },
   {
     "id": 10,
@@ -1470,7 +1520,13 @@
     "recallAnswer": "Enable the Users can try Microsoft Fabric paid features option for specific security groups.\nEnable the Users can create Fabric items option for specific security groups.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "A Microsoft Entra security group contains the users selected for a Fabric proof of concept. Its members need to start Fabric trials and create Fabric items. Contoso wants to enable those capabilities for the pilot group only."
+    "context": "A Microsoft Entra security group contains the users selected for a Fabric proof of concept. Its members need to start Fabric trials and create Fabric items. Contoso wants to enable those capabilities for the pilot group only.",
+    "sourceReferences": [
+      {
+        "label": "Fabric trial and tenant settings",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/fabric-trial"
+      }
+    ]
   },
   {
     "id": 61,
@@ -1522,7 +1578,13 @@
     ],
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "A published semantic model in Power BI connects to Azure SQL Database in the same Microsoft Entra tenant. The database already controls which rows each report viewer can see. Report queries must run against the source with the current viewer's identity and use the latest source data without a scheduled import."
+    "context": "A published semantic model in Power BI connects to Azure SQL Database in the same Microsoft Entra tenant. The database already controls which rows each report viewer can see. Report queries must run against the source with the current viewer's identity and use the latest source data without a scheduled import.",
+    "sourceReferences": [
+      {
+        "label": "Azure SQL DirectQuery and Microsoft Entra SSO",
+        "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/service-azure-sql-database-with-direct-connect#single-sign-on"
+      }
+    ]
   },
   {
     "id": 62,
@@ -1533,7 +1595,13 @@
     "recallAnswer": "Use a dataflow to populate a physical date dimension table.\nAlternatively, use T-SQL to create a view that generates calendar rows from a date series.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The proof of concept uses a Fabric Warehouse. Reports need a calendar with one row per date and columns for year, month, and day. The team needs a SQL-queryable dimension and accepts either storing those rows in a physical table or generating them from a date query."
+    "context": "The proof of concept uses a Fabric Warehouse. Reports need a calendar with one row per date and columns for year, month, and day. The team needs a SQL-queryable dimension and accepts either storing those rows in a physical table or generating them from a date query.",
+    "sourceReferences": [
+      {
+        "label": "Model a date dimension in Fabric Warehouse",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables"
+      }
+    ]
   },
   {
     "id": 63,
@@ -1544,7 +1612,17 @@
     "recallAnswer": "Create a pipeline that has dependencies between activities and schedule the pipeline.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "AnalyticsPOC loads operational data on a schedule. The customer and product dimensions must finish successfully before the sales fact table loads. If a prerequisite fails, its dependent activity must wait for a successful run. The team wants to schedule this as one workflow."
+    "context": "AnalyticsPOC loads operational data on a schedule. The customer and product dimensions must finish successfully before the sales fact table loads. If a prerequisite fails, its dependent activity must wait for a successful run. The team wants to schedule this as one workflow.",
+    "sourceReferences": [
+      {
+        "label": "Fabric pipeline activities and dependencies",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/activity-overview"
+      },
+      {
+        "label": "Schedule a Fabric pipeline",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/pipeline-runs"
+      }
+    ]
   },
   {
     "id": 64,
@@ -1555,7 +1633,13 @@
     "recallAnswer": "A Microsoft Fabric F SKU with pay-as-you-go pricing.",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The Research division needs a single capacity for Power BI, Fabric notebooks, and data pipelines. Workload demand varies, so the division wants to pay for active capacity without a fixed-term reservation."
+    "context": "The Research division needs a single capacity for Power BI, Fabric notebooks, and data pipelines. Workload demand varies, so the division wants to pay for active capacity without a fixed-term reservation.",
+    "sourceReferences": [
+      {
+        "label": "Fabric F capacity SKUs",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/buy-capacity"
+      }
+    ]
   },
   {
     "id": 65,
@@ -1611,7 +1695,17 @@
     },
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The Research division keeps Productline1 CSV files in Azure Data Lake Storage Gen2. A Fabric notebook has access to the files and has a lakehouse without schemas attached as its default. Save the output directly under Tables as a root-level table named productline1. It must support transactional writes and be queryable through the lakehouse SQL analytics endpoint."
+    "context": "The Research division keeps Productline1 CSV files in Azure Data Lake Storage Gen2. A Fabric notebook has access to the files and has a lakehouse without schemas attached as its default. Save the output directly under Tables as a root-level table named productline1. It must support transactional writes and be queryable through the lakehouse SQL analytics endpoint.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 66,
@@ -1622,7 +1716,17 @@
     "recallAnswer": "Tabular Editor",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The Research division has several published Power BI semantic models. The team wants to create reusable time-intelligence calculation items for its measures. Model authors must edit the published models with an external Tabular Object Model editor, and the workspace capacity exposes XMLA endpoints in read/write mode."
+    "context": "The Research division has several published Power BI semantic models. The team wants to create reusable time-intelligence calculation items for its measures. Model authors must edit the published models with an external Tabular Object Model editor, and the workspace capacity exposes XMLA endpoints in read/write mode.",
+    "sourceReferences": [
+      {
+        "label": "Create calculation groups in Power BI",
+        "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/calculation-groups"
+      },
+      {
+        "label": "Edit published semantic models through XMLA",
+        "url": "https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools"
+      }
+    ]
   },
   {
     "id": 67,
@@ -1674,7 +1778,13 @@
     ],
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Members of ResearchReviewersGroup1 need to open and inspect all content in the Research workspace. Members of ResearchReviewersGroup2 also need to create and update workspace items. Neither group needs to assign workspace roles or manage sharing. Apply least privilege."
+    "context": "Members of ResearchReviewersGroup1 need to open and inspect all content in the Research workspace. Members of ResearchReviewersGroup2 also need to create and update workspace items. Neither group needs to assign workspace roles or manage sharing. Apply least privilege.",
+    "sourceReferences": [
+      {
+        "label": "Compare Fabric workspace roles",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/permission-model"
+      }
+    ]
   },
   {
     "id": 68,
@@ -2990,7 +3100,17 @@
     },
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The Research division keeps Productline2 CSV files in Azure Data Lake Storage Gen2. The notebook can read those files and has the destination lakehouse without schemas attached as its default. Save a root-level productline2 table in the Tables section so it supports transactional writes and can be queried through the SQL analytics endpoint."
+    "context": "The Research division keeps Productline2 CSV files in Azure Data Lake Storage Gen2. The notebook can read those files and has the destination lakehouse without schemas attached as its default. Save a root-level productline2 table in the Tables section so it supports transactional writes and can be queried through the SQL analytics endpoint.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 111,
@@ -3001,7 +3121,17 @@
     "recallAnswer": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "A Research notebook runs in the same workspace as Lakehouse1. The Productline1 records are registered as ResearchProduct in that lakehouse, which has schemas disabled. You need all rows and must address the table explicitly as lakehouse.table in Spark SQL."
+    "context": "A Research notebook runs in the same workspace as Lakehouse1. The Productline1 records are registered as ResearchProduct in that lakehouse, which has schemas disabled. You need all rows and must address the table explicitly as lakehouse.table in Spark SQL.",
+    "sourceReferences": [
+      {
+        "label": "Resolve lakehouse table names in Spark",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/troubleshoot-lakehouse"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 112,
@@ -3076,7 +3206,18 @@
     "subcategory": "Microsoft Fabric",
     "question": "You are creating a Fabric Data Factory pipeline.\nYou have a stored procedure that returns the number of active customers and their average sales for the current month.\nYou need to add an activity that will execute the stored procedure in a warehouse. The returned values must be available to the downstream activities of the pipeline.\nWhich type of activity should you add?",
     "type": "recall",
-    "recallAnswer": "Lookup"
+    "recallAnswer": "Lookup",
+    "sourceNote": "The source gives different answers for this question: Lookup and Script. Compare what each activity returns before relying on the supplied answer.",
+    "sourceReferences": [
+      {
+        "label": "Lookup activity and stored procedure results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/lookup-activity"
+      },
+      {
+        "label": "Script activity and query results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/script-activity"
+      }
+    ]
   },
   {
     "id": 115,
@@ -3308,7 +3449,17 @@
     "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "The Research notebook has the lakehouse that contains Productline1 attached as its default. ResearchProduct is a Delta folder directly under Tables. Load it as a Spark DataFrame using its notebook-relative storage path."
+    "context": "The Research notebook has the lakehouse that contains Productline1 attached as its default. ResearchProduct is a Delta folder directly under Tables. Load it as a Spark DataFrame using its notebook-relative storage path.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 120,
@@ -3405,7 +3556,18 @@
     "subcategory": "Microsoft Fabric",
     "question": "You are creating a Fabric Data Factory pipeline.\nYou have a stored procedure that returns the number of active customers and their average sales for the current month.\nYou need to add an activity that will execute the stored procedure in a warehouse. The returned values must be available to the downstream activities of the pipeline.\nWhich type of activity should you add?",
     "type": "recall",
-    "recallAnswer": "Lookup"
+    "recallAnswer": "Lookup",
+    "sourceNote": "The source gives different answers for this question: Lookup and Script. Compare what each activity returns before relying on the supplied answer.",
+    "sourceReferences": [
+      {
+        "label": "Lookup activity and stored procedure results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/lookup-activity"
+      },
+      {
+        "label": "Script activity and query results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/script-activity"
+      }
+    ]
   },
   {
     "id": 123,
@@ -3472,7 +3634,17 @@
     "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "You are working in a Fabric notebook with the Research lakehouse attached as the default. The Productline1 data is stored in the Delta folder ResearchProduct directly under Tables. Use the DataFrame reader with an explicit format and a relative path."
+    "context": "You are working in a Fabric notebook with the Research lakehouse attached as the default. The Productline1 data is stored in the Delta folder ResearchProduct directly under Tables. Use the DataFrame reader with an explicit format and a relative path.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 127,
@@ -3640,6 +3812,12 @@
         "type": "image",
         "src": "./courses/dp-600/exhibit-65.png",
         "alt": "Semantic model properties and Direct Lake behavior"
+      }
+    ],
+    "sourceReferences": [
+      {
+        "label": "Direct Lake behavior and DirectQuery fallback",
+        "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-how-it-works"
       }
     ]
   },
@@ -4078,7 +4256,17 @@
     "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
     "sourceNote": "Practice scenario reconstructed from the available question and answer.",
     "practiceOnly": true,
-    "context": "Productline1 is stored as Delta in the ResearchProduct folder directly under Tables in the notebook's default lakehouse. The next notebook cell needs a DataFrame. Read the Delta folder by its relative path so the code does not depend on the workspace name."
+    "context": "Productline1 is stored as Delta in the ResearchProduct folder directly under Tables in the notebook's default lakehouse. The next notebook cell needs a DataFrame. Read the Delta folder by its relative path so the code does not depend on the workspace name.",
+    "sourceReferences": [
+      {
+        "label": "Read and write lakehouse data in a notebook",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-notebook-load-data"
+      },
+      {
+        "label": "Fabric lakehouse schemas and table paths",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-schemas"
+      }
+    ]
   },
   {
     "id": 149,
@@ -4545,7 +4733,18 @@
     "subcategory": "Microsoft Fabric",
     "question": "You are creating a Fabric Data Factory pipeline.\nYou have a stored procedure that returns the number of active customers and their average sales for the current month.\nYou need to add an activity that will execute the stored procedure in a warehouse. The returned values must be available to the downstream activities of the pipeline.\nWhich type of activity should you add?",
     "type": "recall",
-    "recallAnswer": "Lookup"
+    "recallAnswer": "Lookup",
+    "sourceNote": "The source gives different answers for this question: Lookup and Script. Compare what each activity returns before relying on the supplied answer.",
+    "sourceReferences": [
+      {
+        "label": "Lookup activity and stored procedure results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/lookup-activity"
+      },
+      {
+        "label": "Script activity and query results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/script-activity"
+      }
+    ]
   },
   {
     "id": 161,
@@ -5108,7 +5307,18 @@
     "subcategory": "Microsoft Fabric",
     "question": "You are creating a Fabric Data Factory pipeline.\nYou have a stored procedure that returns the number of active customers and their average sales for the current month.\nYou need to add an activity that will execute the stored procedure in a warehouse. The returned values must be available to the downstream activities of the pipeline.\nWhich type of activity should you add?",
     "type": "recall",
-    "recallAnswer": "Script"
+    "recallAnswer": "Script",
+    "sourceNote": "The source gives different answers for this question: Lookup and Script. Compare what each activity returns before relying on the supplied answer.",
+    "sourceReferences": [
+      {
+        "label": "Lookup activity and stored procedure results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/lookup-activity"
+      },
+      {
+        "label": "Script activity and query results",
+        "url": "https://learn.microsoft.com/en-us/fabric/data-factory/script-activity"
+      }
+    ]
   },
   {
     "id": 177,
@@ -5600,7 +5810,17 @@
     ],
     "sourceNote": "Practice scenario reconstructed from the available question and answer. The final step was revised to return one row per reading.",
     "practiceOnly": true,
-    "context": "A Fabric KQL database contains Weatherdata with columns Datetime and Temperature. There is one reading per timestamp for a single station. Compare each reading with the immediately preceding reading in chronological order. Return Datetime, Temperature, and the difference as Delta_temperature, with one result row per reading. Leave the first difference empty because it has no predecessor."
+    "context": "A Fabric KQL database contains Weatherdata with columns Datetime and Temperature. There is one reading per timestamp for a single station. Compare each reading with the immediately preceding reading in chronological order. Return Datetime, Temperature, and the difference as Delta_temperature, with one result row per reading. Leave the first difference empty because it has no predecessor.",
+    "sourceReferences": [
+      {
+        "label": "KQL prev() and comparison of adjacent rows",
+        "url": "https://learn.microsoft.com/en-us/kusto/query/prev-function?view=microsoft-fabric"
+      },
+      {
+        "label": "KQL project operator",
+        "url": "https://learn.microsoft.com/en-us/kusto/query/project-operator?view=microsoft-fabric"
+      }
+    ]
   },
   {
     "id": 187,
