@@ -482,3 +482,19 @@ html[data-theme="dark"] .theme-toggle {
   .theme-toggle { right: 12px; bottom: 12px; width: 44px; padding: 0; justify-content: center; }
   .theme-toggle > span:last-child { display: none; }
 }
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  /* Use the browser-rendered picker to avoid the Windows native popup. */
+  select, select::picker(select) { appearance: base-select; }
+  select { padding-inline-end: 13px; }
+  .code-answer-area select { padding-inline-end: 8px; }
+
+  select::picker(select) {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--ink);
+    background: light-dark(#fff, #111a28);
+  }
+
+  select option { white-space: normal; overflow-wrap: anywhere; }
+}
