@@ -56,7 +56,7 @@ export function QuizView(props: QuizViewProps) {
             size={question.caseStudy.size}
           />
         )}
-        <article className="question-card">
+        <article className="question-card" key={question.id}>
           {question.examGroup && <div className="locked-section-notice"><strong>Solution set · {question.examGroup.position} of {question.examGroup.size}</strong><span>The questions in this scenario are shown together and in order.</span></div>}
           {question.context && !question.caseStudy && (
             <details className="context-box">
@@ -131,14 +131,17 @@ export function QuizView(props: QuizViewProps) {
             />
           ))}
 
-          {isRecall && <details className="context-box" key={question.id} open={submitted || undefined}>
-            <summary>Show source answer</summary>
-            <div className="preserve-text">{question.recallAnswer}</div>
-            {!submitted && <div className="review-actions">
-              <button className="secondary-button" onClick={() => props.onRecall(false)}>Needs practice</button>
-              <button className="primary-button" onClick={() => props.onRecall(true)}>I recalled it</button>
-            </div>}
-          </details>}
+          {isRecall && <>
+            <p className="subtle">Recall card · Think of your answer, then reveal it and rate yourself.</p>
+            <details className="context-box" open={submitted || undefined}>
+              <summary>Show source answer</summary>
+              <div className="preserve-text">{question.recallAnswer}</div>
+              {!submitted && <div className="review-actions">
+                <button className="secondary-button" onClick={() => props.onRecall(false)}>Needs practice</button>
+                <button className="primary-button" onClick={() => props.onRecall(true)}>I recalled it</button>
+              </div>}
+            </details>
+          </>}
 
           {submitted && !isRecall && (
             <div className={`feedback ${correct ? "success" : "error"}`}>
