@@ -76,6 +76,7 @@ export function InteractionField({
                   <input
                     type="radio"
                     name={row.id}
+                    aria-label={`${row.text}: ${value === "yes" ? "Yes" : "No"}`}
                     checked={selected}
                     disabled={submitted}
                     onChange={() => onAnswer(row.id, value)}
@@ -158,6 +159,7 @@ function DragDropField({ interaction, answers, submitted, onAnswer }: {
               className={`drag-target ${value ? "filled" : ""} ${selectedChoice ? "ready" : ""}`}
               role="button"
               tabIndex={submitted ? -1 : 0}
+              aria-disabled={submitted}
               aria-label={`${target.prompt}: ${value || "empty"}`}
               onDragOver={(event) => {
                 if (!submitted) {
