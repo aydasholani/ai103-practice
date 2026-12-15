@@ -372,6 +372,14 @@ function MatchingQuestion({ group, matches, definitions, selectedConcept, submit
             className={`concept-target ${placedConcept ? "filled" : ""}`}
             role="button"
             tabIndex={submitted ? -1 : 0}
+            aria-label={`${definition}: ${placedConcept?.term ?? "empty"}`}
+            aria-disabled={submitted}
+            onKeyDown={(event) => {
+              if (submitted || (event.key !== "Enter" && event.key !== " ")) return;
+              event.preventDefault();
+              if (selectedConcept) onPlace(selectedConcept, definition);
+              else if (placedKey) onPlace(placedKey, "");
+            }}
             onDragOver={(event) => { if (!submitted) event.preventDefault(); }}
             onDrop={(event) => { event.preventDefault(); onPlace(event.dataTransfer.getData("text/plain"), definition); }}
             onClick={() => selectedConcept ? onPlace(selectedConcept, definition) : placedKey && !submitted ? onPlace(placedKey, "") : undefined}
