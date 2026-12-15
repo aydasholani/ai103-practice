@@ -21,14 +21,17 @@ const fromRow = (row: ProgressRow): StudyProgress => ({
   updatedAt: row.updated_at,
 });
 
-export async function loadStudyProgress(): Promise<StudyProgress[]> {
-  const { data, error } = await supabase.from("study_progress").select("*");
+export async function loadStudyProgress(userId: string, courseId: string): Promise<StudyProgress[]> {
+  const { data, error } = await supabase.from("study_progress").select("*")
+    .eq("user_id", userId)
+    .eq("course_id", courseId);
   if (error) throw error;
   return ((data ?? []) as ProgressRow[]).map(fromRow);
 }
 
 export async function saveStudyProgress(
   userId: string,
+  courseId: string,
   questionId: number,
   answers: Answers,
   wasCorrect: boolean,
@@ -41,6 +44,7 @@ export async function saveStudyProgress(
     : null;
   const { data, error } = await supabase.from("study_progress").upsert({
     user_id: userId,
+    course_id: courseId,
     question_id: questionId,
     last_answers: answers,
     was_correct: wasCorrect,
@@ -48,7 +52,7 @@ export async function saveStudyProgress(
     review_step: reviewStep,
     next_review_at: nextReviewAt,
     updated_at: new Date().toISOString(),
-  }, { onConflict: "user_id,question_id" }).select().single();
+  }, { onConflict: "user_id,course_id,question_id" }).select().single();
   if (error) throw error;
   return fromRow(data as ProgressRow);
 }

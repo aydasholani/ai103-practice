@@ -8,10 +8,12 @@ type QuizAttemptRow = {
   label: string;
 };
 
-export async function loadQuizHistory(): Promise<HistoryItem[]> {
+export async function loadQuizHistory(userId: string, courseId: string): Promise<HistoryItem[]> {
   const { data, error } = await supabase
     .from("quiz_attempts")
     .select("completed_at, score, total, label")
+    .eq("user_id", userId)
+    .eq("course_id", courseId)
     .order("completed_at", { ascending: false })
     .limit(20);
 
@@ -26,11 +28,13 @@ export async function loadQuizHistory(): Promise<HistoryItem[]> {
 
 export async function saveQuizAttempt(
   userId: string,
+  courseId: string,
   mode: "practice" | "exam",
   item: HistoryItem,
 ) {
   const { error } = await supabase.from("quiz_attempts").insert({
     user_id: userId,
+    course_id: courseId,
     mode,
     label: item.label,
     score: item.score,

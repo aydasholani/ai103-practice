@@ -1,7 +1,7 @@
 {
-  "name": "AI-103 Practice",
-  "short_name": "AI-103",
-  "description": "Practice questions and concepts for the Microsoft AI-103 exam.",
+  "name": "Exam Practice",
+  "short_name": "Exam Practice",
+  "description": "Practice for Microsoft AI-103 and DP-600.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

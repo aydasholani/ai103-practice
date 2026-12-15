@@ -1,0 +1,393 @@
+{
+  "version": 2,
+  "mastery": {
+    "correctStreak": 3,
+    "minimumAccuracy": 0.7
+  },
+  "groups": [
+    {
+      "id": "fabric-access",
+      "title": "Workspace and item access",
+      "domain": "Maintain a data analytics solution",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Workspace role",
+          "definition": "Grants a set of permissions across a workspace. For example, a Viewer can consume workspace content, while a Contributor can create and edit items."
+        },
+        {
+          "term": "Item permission",
+          "definition": "Grants access to a specific Fabric item without giving the recipient a role in the entire workspace."
+        },
+        {
+          "term": "Read all with Apache Spark",
+          "definition": "Lets a recipient read a shared lakehouse or warehouse through Spark and OneLake APIs."
+        },
+        {
+          "term": "Build permission",
+          "definition": "Lets a recipient create reports or other new content from an existing semantic model."
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-security",
+      "title": "Protecting analytics data",
+      "domain": "Maintain a data analytics solution",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Row-level security (RLS)",
+          "definition": "Filters which records a user can see. For example, a salesperson can see only orders in their own region."
+        },
+        {
+          "term": "Object-level security (OLS)",
+          "definition": "Hides specified tables or columns and their metadata from selected roles in a semantic model."
+        },
+        {
+          "term": "SQL column-level security",
+          "definition": "Grants or restricts access to specific columns when users query through a SQL endpoint."
+        },
+        {
+          "term": "Sensitivity label",
+          "definition": "Classifies an item by how its information should be handled, such as Confidential. Item permissions control who can open the item in Fabric."
+        }
+      ]
+    },
+    {
+      "id": "fabric-organization",
+      "title": "Organizing Fabric assets",
+      "domain": "Maintain a data analytics solution",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Fabric capacity",
+          "definition": "Provides the compute resources that run workloads for assigned workspaces."
+        },
+        {
+          "term": "Fabric workspace",
+          "definition": "Contains items such as notebooks, lakehouses, and reports and provides a place for a team to collaborate."
+        },
+        {
+          "term": "Fabric domain",
+          "definition": "Groups related workspaces by business area so their items are easier to discover and govern."
+        },
+        {
+          "term": "Endorsement",
+          "definition": "Signals that an item is recommended or trusted, for example by promoting or certifying it."
+        }
+      ]
+    },
+    {
+      "id": "fabric-lifecycle",
+      "title": "Analytics development lifecycle",
+      "domain": "Maintain a data analytics solution",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Git integration",
+          "definition": "Syncs supported workspace item definitions with a repository so changes can be tracked in version control."
+        },
+        {
+          "term": "Deployment pipeline",
+          "definition": "Promotes supported Fabric items between stages such as development, test, and production."
+        },
+        {
+          "term": "Power BI Project (.pbip)",
+          "definition": "Saves report and semantic model definitions in a folder structure with text-based files suited to version control."
+        },
+        {
+          "term": "XMLA endpoint",
+          "definition": "Lets compatible external tools connect to a published semantic model. Changes require read/write access."
+        }
+      ]
+    },
+    {
+      "id": "fabric-impact-analysis",
+      "title": "Downstream dependencies",
+      "domain": "Maintain a data analytics solution",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Impact analysis",
+          "definition": "Identifies reports, models, or other downstream items that could be affected by changing an upstream item."
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-stores",
+      "title": "Choosing a Fabric data store",
+      "domain": "Prepare data",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Lakehouse",
+          "definition": "Organizes raw files and managed Delta tables in OneLake and supports Spark processing and SQL queries through an analytics endpoint."
+        },
+        {
+          "term": "Warehouse",
+          "definition": "Provides a relational store for SQL-first analytics, with T-SQL for querying and managing tables."
+        },
+        {
+          "term": "Eventhouse",
+          "definition": "Hosts KQL databases for ingesting and querying event and time-series data."
+        },
+        {
+          "term": "OneLake shortcut",
+          "definition": "Exposes a reference to data stored elsewhere so it can be accessed through a OneLake path without creating a separate copy."
+        }
+      ]
+    },
+    {
+      "id": "fabric-ingestion",
+      "title": "Ingestion and orchestration",
+      "domain": "Prepare data",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Dataflow Gen2",
+          "definition": "Uses Power Query to ingest and reshape data and write the result to a configured destination."
+        },
+        {
+          "term": "Copy activity",
+          "definition": "Moves data from a source to a destination as a step in a Fabric pipeline."
+        },
+        {
+          "term": "Data pipeline",
+          "definition": "Coordinates activities with dependencies and can run on a schedule or in response to an event."
+        },
+        {
+          "term": "Watermark",
+          "definition": "Stores the last processed timestamp or ID so a later run can identify which rows are new or changed."
+        }
+      ]
+    },
+    {
+      "id": "fabric-power-query",
+      "title": "Power Query transformations",
+      "domain": "Prepare data",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Query folding",
+          "definition": "Pushes supported transformations to the source system so it can perform the work before sending results to Power Query."
+        },
+        {
+          "term": "Merge queries",
+          "definition": "Combines columns from two tables by matching rows on one or more keys."
+        },
+        {
+          "term": "Append queries",
+          "definition": "Stacks the rows of two or more tables into one table, aligning columns by name."
+        },
+        {
+          "term": "Unpivot columns",
+          "definition": "Converts several columns into attribute and value rows, such as turning monthly columns into a Month column and an Amount column."
+        }
+      ]
+    },
+    {
+      "id": "fabric-sql",
+      "title": "SQL objects and expressions",
+      "domain": "Prepare data",
+      "kind": "code",
+      "concepts": [
+        {
+          "term": "View",
+          "definition": "Gives a stored query a name so it can be queried like a table. An ordinary view reads its underlying data when used."
+        },
+        {
+          "term": "Stored procedure",
+          "definition": "Saves executable SQL statements as a named routine that can accept parameters."
+        },
+        {
+          "term": "LEFT JOIN",
+          "definition": "Keeps every row from the left table and includes matching right-side values, with NULLs where no match exists."
+        },
+        {
+          "term": "ROW_NUMBER()",
+          "definition": "Assigns a distinct sequential number to each row within a result partition, using the specified ordering."
+        }
+      ]
+    },
+    {
+      "id": "fabric-kql",
+      "title": "KQL operators and functions",
+      "domain": "Prepare data",
+      "kind": "code",
+      "concepts": [
+        {
+          "term": "where",
+          "definition": "Filters the input rows by a Boolean expression."
+        },
+        {
+          "term": "project",
+          "definition": "Selects which columns to return and can rename them or return computed expressions."
+        },
+        {
+          "term": "summarize",
+          "definition": "Aggregates input rows, optionally returning one row per combination of grouping values."
+        },
+        {
+          "term": "prev()",
+          "definition": "Reads a column value from an earlier row in a serialized row set, such as the preceding reading after sorting by timestamp."
+        }
+      ]
+    },
+    {
+      "id": "fabric-scd-type-two",
+      "title": "Tracking dimension history",
+      "domain": "Prepare data",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Type 2 slowly changing dimension",
+          "definition": "Adds a new dimension row when a tracked attribute changes and retains the old row so historical facts stay associated with the earlier value."
+        }
+      ]
+    },
+    {
+      "id": "fabric-data-profiling",
+      "title": "Inspecting data quality",
+      "domain": "Prepare data",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Data profiling",
+          "definition": "Summarizes characteristics such as missing values, errors, distinct values, and distributions to reveal problems before transformation."
+        }
+      ]
+    },
+    {
+      "id": "fabric-storage-modes",
+      "title": "Semantic model storage modes",
+      "domain": "Implement and manage semantic models",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Import",
+          "definition": "Copies source data into the semantic model. Report queries use that copy, and a refresh is needed to bring in source changes."
+        },
+        {
+          "term": "DirectQuery",
+          "definition": "Sends queries to the underlying data source when report visuals need results."
+        },
+        {
+          "term": "Direct Lake",
+          "definition": "Reads supported Delta data in OneLake and loads needed columns into the semantic model engine without a full import."
+        },
+        {
+          "term": "Dual",
+          "definition": "Allows a table to use its imported cache or behave as a DirectQuery table depending on the query and its relationships."
+        }
+      ]
+    },
+    {
+      "id": "fabric-star-schema",
+      "title": "Star schemas and relationships",
+      "domain": "Implement and manage semantic models",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Fact table",
+          "definition": "Stores observations or transactions at a defined grain, often with numeric values and keys to dimensions."
+        },
+        {
+          "term": "Dimension table",
+          "definition": "Stores descriptive attributes, such as product category or calendar month, used to filter or group facts."
+        },
+        {
+          "term": "Bridge table",
+          "definition": "Stores the associations between entities when a direct relationship cannot represent their many-to-many links cleanly."
+        },
+        {
+          "term": "One-to-many relationship",
+          "definition": "Relates unique values on one side, often a dimension key, to repeated values on the other side."
+        }
+      ]
+    },
+    {
+      "id": "fabric-model-features",
+      "title": "Reusable model and report features",
+      "domain": "Implement and manage semantic models",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Calculation group",
+          "definition": "Applies reusable calculation items, such as year-to-date or prior year, across multiple explicit measures."
+        },
+        {
+          "term": "Field parameter",
+          "definition": "Lets a report reader switch which measures or dimensions are used by a visual."
+        },
+        {
+          "term": "Dynamic format string",
+          "definition": "Changes how a measure is displayed based on a DAX expression while keeping the result numeric."
+        },
+        {
+          "term": "Composite model",
+          "definition": "Combines storage modes or multiple DirectQuery sources within one semantic model."
+        }
+      ]
+    },
+    {
+      "id": "fabric-dax-context",
+      "title": "DAX evaluation context",
+      "domain": "Implement and manage semantic models",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Row context",
+          "definition": "Identifies the current row during evaluation, for example inside a calculated column or an iterator."
+        },
+        {
+          "term": "Filter context",
+          "definition": "Is the set of filters that restrict the data used to evaluate a DAX expression, such as slicers and visual groupings."
+        },
+        {
+          "term": "Context transition",
+          "definition": "Converts an existing row context into filter context when CALCULATE evaluates an expression."
+        },
+        {
+          "term": "Filter propagation",
+          "definition": "Carries filters across model relationships in the allowed direction so a filter on one table can affect related tables."
+        }
+      ]
+    },
+    {
+      "id": "fabric-dax-functions",
+      "title": "DAX function behavior",
+      "domain": "Implement and manage semantic models",
+      "kind": "code",
+      "concepts": [
+        {
+          "term": "CALCULATE",
+          "definition": "Evaluates an expression in a modified filter context."
+        },
+        {
+          "term": "SUMX",
+          "definition": "Evaluates an expression for each row in a table and adds the resulting numeric values."
+        },
+        {
+          "term": "USERELATIONSHIP",
+          "definition": "Uses an existing relationship for a calculation, allowing a measure to filter by an alternate date such as ShipDate."
+        },
+        {
+          "term": "DIVIDE",
+          "definition": "Divides two values and returns a blank or a supplied alternate result when the denominator is zero."
+        }
+      ]
+    },
+    {
+      "id": "fabric-model-incremental-refresh",
+      "title": "Refreshing large semantic models",
+      "domain": "Implement and manage semantic models",
+      "kind": "concept",
+      "concepts": [
+        {
+          "term": "Semantic model incremental refresh",
+          "definition": "Partitions a large table by time so scheduled refresh can process recent data without reloading all retained history."
+        }
+      ]
+    }
+  ]
+}

@@ -17,10 +17,12 @@ export type NewQuestionAttempt = {
   maximumPoints: number;
 };
 
-export async function loadQuestionPerformance(): Promise<QuestionPerformance[]> {
+export async function loadQuestionPerformance(userId: string, courseId: string): Promise<QuestionPerformance[]> {
   const { data, error } = await supabase
     .from("question_attempts")
     .select("question_id, is_correct, earned_points, maximum_points")
+    .eq("user_id", userId)
+    .eq("course_id", courseId)
     .order("answered_at", { ascending: true });
   if (error) throw error;
 
@@ -46,11 +48,12 @@ export async function loadQuestionPerformance(): Promise<QuestionPerformance[]> 
   return [...totals.values()];
 }
 
-export async function saveQuestionAttempts(userId: string, attempts: NewQuestionAttempt[]) {
+export async function saveQuestionAttempts(userId: string, courseId: string, attempts: NewQuestionAttempt[]) {
   if (!attempts.length) return;
   const { error } = await supabase.from("question_attempts").insert(
     attempts.map((attempt) => ({
       user_id: userId,
+      course_id: courseId,
       question_id: attempt.questionId,
       category: attempt.category,
       mode: attempt.mode,

@@ -21,12 +21,17 @@ export function createQuiz(
   return selectGroupedQuestions(pool, limit);
 }
 
-export function createExamQuiz(questions: Question[], limit = 60) {
-  const domainTargets = allocateExamDomains(limit);
+export function createExamQuiz(
+  questions: Question[],
+  limit: number,
+  domainWeights?: Record<string, number>,
+) {
+  const domainTargets = domainWeights ? allocateExamDomains(limit, domainWeights) : undefined;
   const allBlocks = createQuestionBlocks(questions);
   const caseBlocks = allBlocks.filter((block) => block[0]?.caseStudy);
   const eligibleCaseBlocks = caseBlocks.filter((block) => {
     if (block.length > limit) return false;
+    if (!domainTargets) return true;
     const blockByDomain = countQuestionsByDomain(block);
     return Object.entries(blockByDomain).every(([domain, count]) =>
       count <= (domainTargets[domain] ?? 0),
@@ -44,7 +49,7 @@ export function createExamQuiz(questions: Question[], limit = 60) {
     if (selectedCount + block.length > regularLimit) continue;
 
     const blockByDomain = countQuestionsByDomain(block);
-    const fitsDomainTargets = Object.entries(blockByDomain).every(([domain, count]) =>
+    const fitsDomainTargets = !domainTargets || Object.entries(blockByDomain).every(([domain, count]) =>
       (selectedByDomain[domain] ?? 0) + count <= (domainTargets[domain] ?? 0),
     );
     if (!fitsDomainTargets) continue;
@@ -76,19 +81,10 @@ export function createExamQuiz(questions: Question[], limit = 60) {
   return [...shuffle(selectedBlocks).flat(), ...finalCaseBlock];
 }
 
-// 60 questions at 28.3%, 33.3%, 13.3%, 11.7%, and 13.3% respectively.
-// Every value is inside Microsoft's published AI-103 domain range.
-const EXAM_DOMAIN_TARGETS = {
-  "Plan and manage an Azure AI solution": 17,
-  "Implement generative AI and agentic solutions": 20,
-  "Implement computer vision solutions": 8,
-  "Implement text analysis solutions": 7,
-  "Implement information extraction solutions": 8,
-} as const;
-
-function allocateExamDomains(limit: number) {
-  const entries = Object.entries(EXAM_DOMAIN_TARGETS).map(([domain, target]) => {
-    const exact = limit * target / 60;
+function allocateExamDomains(limit: number, weights: Record<string, number>) {
+  const totalWeight = Object.values(weights).reduce((total, weight) => total + weight, 0);
+  const entries = Object.entries(weights).map(([domain, weight]) => {
+    const exact = limit * weight / totalWeight;
     return { domain, count: Math.floor(exact), remainder: exact % 1 };
   });
   let remaining = limit - entries.reduce((total, entry) => total + entry.count, 0);

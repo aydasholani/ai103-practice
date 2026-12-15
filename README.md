@@ -1,21 +1,14 @@
-# Refactored AI-103 source
+# Exam Practice
 
-Replace the existing `src` directory in `ai103-practice` with the `src`
-directory in this package. Also replace `public/questions.json` with the
-included version. Keep your other files in `public`, plus `package.json`,
-`package-lock.json`, `vite.config.ts`, and the GitHub Actions workflow.
+The course selector supports AI-103 and DP-600. Each course has its own questions, quiz history, answer statistics, and review queue. AI-103 also has a concept bank. DP-600 cards that have a source answer and no complete choice set use self-assessed recall. The timed practice exam draws from automatically scored questions with sufficient context.
 
-The original large component has been split into:
+## Course setup
 
-- `App.tsx` — application state and navigation
-- `components/HomeView.tsx` — start page and quiz configuration
-- `components/QuizView.tsx` — question screen
-- `components/ResultView.tsx` — result screen
-- `components/InteractionField.tsx` — dropdown, yes/no, and matching fields
-- `components/Brand.tsx` — shared logo/header element
-- `constants/domains.ts` — domain labels and colors
-- `types/quiz.ts` — TypeScript types
-- `utils/quiz.ts` — shuffle, quiz selection, and answer validation
+- Register courses in `src/constants/courses.ts` and place their question banks under `public/`. Use stable IDs within each bank. IDs can overlap across courses.
+- In the existing Supabase project, run `supabase/course_selection.sql` before deploying this version. The migration assigns older rows to AI-103 and keeps the existing account-based permissions. Reload any open copies of the old app after the deploy.
+- For a new Supabase project, run `supabase/question_attempts.sql`, `supabase/study_progress.sql`, and `supabase/concept_attempts.sql` before the course migration. The migration also creates the quiz history table if needed.
+
+## AI-103 study features
 
 The question-count selector is included with 10, 25, 50, and all questions.
 
@@ -33,8 +26,7 @@ the client package with `npm install @supabase/supabase-js` and provide
 `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local` and in
 the GitHub Actions build environment.
 
-Run all three SQL files in the `supabase` directory in Supabase SQL Editor. The app
-then syncs mastered questions and per-question answer history between devices.
+The app syncs per-question answer history and mastery between devices.
 Mastered questions are excluded from practice but remain in Exam Mode.
 
 The start page shows accuracy per exam domain. Questions with a cumulative
