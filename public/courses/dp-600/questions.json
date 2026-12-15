@@ -6,14 +6,15 @@
     "question": "You need to ensure that Contoso can use version control to meet the data analytics requirements and the general requirements.\nWhat should you do?",
     "type": "recall",
     "recallAnswer": "Modify the settings of the Research division workspaces to use an Azure Repos repository.",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Contoso's Research division uses several Fabric workspaces for data analytics. The team needs change history for the definitions of supported workspace items and already uses a repository in Azure DevOps. Only Research workspaces are in scope. An administrator has enabled Git integration for the tenant."
   },
   {
     "id": 2,
     "category": "Maintain a data analytics solution",
     "subcategory": "Microsoft Fabric",
-    "question": "An organization needs to group related Fabric workspaces and manage the grouping centrally.\nAn organization needs to group related Fabric workspaces and manage the grouping centrally.\nWhat should you include in the recommendation?",
+    "question": "Which Fabric grouping method and administration tool should you use?",
     "type": "dropdown",
     "interactions": [
       {
@@ -57,18 +58,20 @@
         "correctAnswer": "B"
       }
     ],
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Contoso has several Research workspaces across two Fabric capacities. Users need to discover those workspaces as one business area. A Fabric administrator must be able to manage which workspaces belong to the group without moving them to another capacity."
   },
   {
     "id": 3,
     "category": "Prepare data",
     "subcategory": "Semantic models",
-    "question": "You need to refresh the Orders table of the Online Sales department. The solution must meet the semantic model requirements.\nWhat should you include in the solution?",
+    "question": "How should you orchestrate the incremental refresh and determine which orders to load?",
     "type": "recall",
-    "recallAnswer": "an Azure Data Factory pipeline that executes a dataflow to retrieve the maximum value of the OrderID column in the destination lakehouse",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "Schedule a Fabric Data Factory pipeline to run a Dataflow Gen2. In the dataflow, read the maximum OrderID from the destination, filter the source to higher IDs, and append the new rows to the lakehouse table.",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer. The pipeline service was updated to match the Fabric Dataflow Gen2 activity.",
+    "practiceOnly": true,
+    "context": "The Online Sales department appends orders with increasing OrderID values to its source. Its reports use an Orders table in a Fabric lakehouse. The table already contains historical orders. Each scheduled refresh must load only orders with an OrderID greater than the highest value already in the destination."
   },
   {
     "id": 4,
@@ -76,15 +79,16 @@
     "subcategory": "Security",
     "question": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "type": "recall",
-    "recallAnswer": "spark.sql(“SELECT * FROM Lakehouse1.ResearchProduct ”)",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Lakehouse1 in the Research workspace contains a registered table named ResearchProduct with the Productline1 data. You are using a Spark notebook in the same workspace. Lakehouse1 has schemas disabled. Read all rows with Spark SQL using a two-part table name."
   },
   {
     "id": 5,
     "category": "Maintain a data analytics solution",
     "subcategory": "Security",
-    "question": "Which additional permissions should you assign when you share the data store?",
+    "question": "Which additional permission should you grant to each group?",
     "type": "dropdown",
     "interactions": [
       {
@@ -94,7 +98,7 @@
         "options": [
           {
             "id": "A",
-            "text": "Build reports on the default dataset"
+            "text": "Build permission on the semantic model"
           },
           {
             "id": "B",
@@ -114,7 +118,7 @@
         "options": [
           {
             "id": "A",
-            "text": "Build reports on the default dataset"
+            "text": "Build permission on the semantic model"
           },
           {
             "id": "B",
@@ -134,7 +138,7 @@
         "options": [
           {
             "id": "A",
-            "text": "Build reports on the default dataset"
+            "text": "Build permission on the semantic model"
           },
           {
             "id": "B",
@@ -148,8 +152,9 @@
         "correctAnswer": "B"
       }
     ],
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Contoso shares an existing lakehouse and uses a separate semantic model for reporting. Data Engineers and Data Scientists must read the lakehouse data directly in Spark notebooks. Data Analysts must create new reports from the semantic model. Each group should receive only the additional permission required for its task."
   },
   {
     "id": 6,
@@ -292,8 +297,9 @@
     "question": "What should you recommend using to ingest the customer data into the data store in the AnalyticsPOC workspace?",
     "type": "recall",
     "recallAnswer": "a dataflow",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The AnalyticsPOC workspace has a lakehouse for customer data from a cloud source. The team wants a low-code tool that can connect to the source, clean and reshape the data in Power Query, and write the result to the lakehouse."
   },
   {
     "id": 9,
@@ -302,8 +308,9 @@
     "question": "Which type of data store should you recommend in the AnalyticsPOC workspace?",
     "type": "recall",
     "recallAnswer": "a lakehouse",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The AnalyticsPOC team must retain original source files and store curated data in Delta tables. Engineers need to process the data in Spark notebooks. Analysts must query the curated tables through a SQL analytics endpoint."
   },
   {
     "id": 10,
@@ -1458,11 +1465,12 @@
     "id": 60,
     "category": "Maintain a data analytics solution",
     "subcategory": "Microsoft Fabric",
-    "question": "You need to recommend a solution to prepare the tenant for the PoC.\nWhich two actions should you recommend performing from the Fabric Admin portal? Each correct answer presents part of the solution.",
+    "question": "Which two tenant settings should you enable for the pilot group?",
     "type": "recall",
     "recallAnswer": "Enable the Users can try Microsoft Fabric paid features option for specific security groups.\nEnable the Users can create Fabric items option for specific security groups.",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "A Microsoft Entra security group contains the users selected for a Fabric proof of concept. Its members need to start Fabric trials and create Fabric items. Contoso wants to enable those capabilities for the pilot group only."
   },
   {
     "id": 61,
@@ -1512,38 +1520,42 @@
         "correctAnswer": "B"
       }
     ],
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "A published semantic model in Power BI connects to Azure SQL Database in the same Microsoft Entra tenant. The database already controls which rows each report viewer can see. Report queries must run against the source with the current viewer's identity and use the latest source data without a scheduled import."
   },
   {
     "id": 62,
     "category": "Prepare data",
     "subcategory": "Microsoft Fabric",
-    "question": "You need to implement the date dimension in the data store. The solution must meet the technical requirements.\nWhat are two ways to achieve the goal? Each correct answer presents a complete solution.",
+    "question": "What are two ways to provide the date dimension in the warehouse?",
     "type": "recall",
-    "recallAnswer": "Populate the date dimension table by using a dataflow.\nPopulate the date dimension view by using T-SQL.",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "Use a dataflow to populate a physical date dimension table.\nAlternatively, use T-SQL to create a view that generates calendar rows from a date series.",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The proof of concept uses a Fabric Warehouse. Reports need a calendar with one row per date and columns for year, month, and day. The team needs a SQL-queryable dimension and accepts either storing those rows in a physical table or generating them from a date query."
   },
   {
     "id": 63,
     "category": "Prepare data",
     "subcategory": "Microsoft Fabric",
-    "question": "You need to ensure the data loading activities in the AnalyticsPOC workspace are executed in the appropriate sequence. The solution must meet the technical requirements.",
+    "question": "How should you schedule and sequence the loads?",
     "type": "recall",
     "recallAnswer": "Create a pipeline that has dependencies between activities and schedule the pipeline.",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "AnalyticsPOC loads operational data on a schedule. The customer and product dimensions must finish successfully before the sales fact table loads. If a prerequisite fails, its dependent activity must wait for a successful run. The team wants to schedule this as one workflow."
   },
   {
     "id": 64,
     "category": "Prepare data",
     "subcategory": "Microsoft Fabric",
-    "question": "You need to recommend which type of Fabric capacity SKU meets the data analytics requirements for the Research division.\nWhat should you recommend?",
+    "question": "Which Fabric capacity family and pricing option should you recommend?",
     "type": "recall",
-    "recallAnswer": "F\nPay-as-you-go, Per-minute billing, All Fabric experiences",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "A Microsoft Fabric F SKU with pay-as-you-go pricing.",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The Research division needs a single capacity for Power BI, Fabric notebooks, and data pipelines. Workload demand varies, so the division wants to pay for active capacity without a fixed-term reservation."
   },
   {
     "id": 65,
@@ -1595,10 +1607,11 @@
     ],
     "answerTemplate": {
       "language": "PySpark",
-      "content": "df = spark.read.format('csv').options(header=\"true\", inferSchema=\"true\")     .load(\"fs1@storage1.dfs.core.windows.net/files/productline1\")\ndf.write.mode(\"overwrite\").format(\"{{s1}}\").save(\"{{s2}}\")"
+      "content": "df = (spark.read.format('csv')\n      .options(header=True, inferSchema=True)\n      .load(\"abfss://fs1@storage1.dfs.core.windows.net/files/productline1\"))\ndf.write.mode(\"overwrite\").format(\"{{s1}}\").save(\"{{s2}}\")"
     },
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The Research division keeps Productline1 CSV files in Azure Data Lake Storage Gen2. A Fabric notebook has access to the files and has a lakehouse without schemas attached as its default. Save the output directly under Tables as a root-level table named productline1. It must support transactional writes and be queryable through the lakehouse SQL analytics endpoint."
   },
   {
     "id": 66,
@@ -1607,8 +1620,9 @@
     "question": "What should you use to implement calculation groups for the Research division semantic models?",
     "type": "recall",
     "recallAnswer": "Tabular Editor",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The Research division has several published Power BI semantic models. The team wants to create reusable time-intelligence calculation items for its measures. Model authors must edit the published models with an external Tabular Object Model editor, and the workspace capacity exposes XMLA endpoints in read/write mode."
   },
   {
     "id": 67,
@@ -1658,8 +1672,9 @@
         "correctAnswer": "A"
       }
     ],
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Members of ResearchReviewersGroup1 need to open and inspect all content in the Research workspace. Members of ResearchReviewersGroup2 also need to create and update workspace items. Neither group needs to assign workspace roles or manage sharing. Apply least privilege."
   },
   {
     "id": 68,
@@ -2925,7 +2940,7 @@
     "id": 110,
     "category": "Prepare data",
     "subcategory": "Microsoft Fabric",
-    "question": "Choose the output format and destination path for the Productline2 data.\nYou need to migrate the Research division data for Productline2. The solution must meet the data preparation requirements.\nHow should you complete the code?",
+    "question": "How should you complete the code to migrate the Research division's Productline2 data?",
     "type": "dropdown",
     "interactions": [
       {
@@ -2971,10 +2986,11 @@
     ],
     "answerTemplate": {
       "language": "PySpark",
-      "content": "df = spark.read.format('csv').options(header=\"true\", inferSchema=\"true\")     .load(\"fs1@storage1.dfs.core.windows.net/files/productline2\")\ndf.write.mode(\"overwrite\").format(\"{{s1}}\").save(\"{{s2}}\")"
+      "content": "df = (spark.read.format('csv')\n      .options(header=True, inferSchema=True)\n      .load(\"abfss://fs1@storage1.dfs.core.windows.net/files/productline2\"))\ndf.write.mode(\"overwrite\").format(\"{{s1}}\").save(\"{{s2}}\")"
     },
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The Research division keeps Productline2 CSV files in Azure Data Lake Storage Gen2. The notebook can read those files and has the destination lakehouse without schemas attached as its default. Save a root-level productline2 table in the Tables section so it supports transactional writes and can be queried through the SQL analytics endpoint."
   },
   {
     "id": 111,
@@ -2982,9 +2998,10 @@
     "subcategory": "Security",
     "question": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "type": "recall",
-    "recallAnswer": "spark.sql(“SELECT * FROM Lakehouse1.ResearchProduct ”)",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "spark.sql(\"SELECT * FROM Lakehouse1.ResearchProduct\")",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "A Research notebook runs in the same workspace as Lakehouse1. The Productline1 records are registered as ResearchProduct in that lakehouse, which has schemas disabled. You need all rows and must address the table explicitly as lakehouse.table in Spark SQL."
   },
   {
     "id": 112,
@@ -3288,9 +3305,10 @@
     "subcategory": "Security",
     "question": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "type": "recall",
-    "recallAnswer": "spark.read.format(“delta”).load(“Tables/ResearchProduct”)",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "The Research notebook has the lakehouse that contains Productline1 attached as its default. ResearchProduct is a Delta folder directly under Tables. Load it as a Spark DataFrame using its notebook-relative storage path."
   },
   {
     "id": 120,
@@ -3452,8 +3470,9 @@
     "question": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "type": "recall",
     "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "You are working in a Fabric notebook with the Research lakehouse attached as the default. The Productline1 data is stored in the Delta folder ResearchProduct directly under Tables. Use the DataFrame reader with an explicit format and a relative path."
   },
   {
     "id": 127,
@@ -4056,9 +4075,10 @@
     "subcategory": "Security",
     "question": "Which syntax should you use in a notebook to access the Research division data for Productline1?",
     "type": "recall",
-    "recallAnswer": "spark.read.format(“delta”).load(“Tables/ResearchProduct”)",
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "recallAnswer": "spark.read.format(\"delta\").load(\"Tables/ResearchProduct\")",
+    "sourceNote": "Practice scenario reconstructed from the available question and answer.",
+    "practiceOnly": true,
+    "context": "Productline1 is stored as Delta in the ResearchProduct folder directly under Tables in the notebook's default lakehouse. The next notebook cell needs a DataFrame. Read the Delta folder by its relative path so the code does not depend on the workspace name."
   },
   {
     "id": 149,
@@ -5522,7 +5542,7 @@
     "id": 186,
     "category": "Prepare data",
     "subcategory": "KQL",
-    "question": "Choose the KQL statements in the order shown for building a query that analyzes temperature changes.\nYou need to build the query.\nWhich four KQL statements should you use in sequence?",
+    "question": "Which four KQL statements should you use, in order?",
     "type": "drag_drop",
     "interactions": [
       {
@@ -5535,7 +5555,7 @@
           },
           {
             "id": "B",
-            "text": "| summarize Delta_temperature = sum(Temperature) - sum(prev(Temperature)) by Datetime"
+            "text": "| project Datetime, Temperature, Delta_temperature"
           },
           {
             "id": "C",
@@ -5573,13 +5593,14 @@
           {
             "id": "s4",
             "prompt": "4",
-            "correctAnswer": "| summarize Delta_temperature = sum(Temperature) - sum(prev(Temperature)) by Datetime"
+            "correctAnswer": "| project Datetime, Temperature, Delta_temperature"
           }
         ]
       }
     ],
-    "sourceNote": "The source refers to a scenario whose full background was not included.",
-    "practiceOnly": true
+    "sourceNote": "Practice scenario reconstructed from the available question and answer. The final step was revised to return one row per reading.",
+    "practiceOnly": true,
+    "context": "A Fabric KQL database contains Weatherdata with columns Datetime and Temperature. There is one reading per timestamp for a single station. Compare each reading with the immediately preceding reading in chronological order. Return Datetime, Temperature, and the difference as Delta_temperature, with one result row per reading. Leave the first difference empty because it has no predecessor."
   },
   {
     "id": 187,
