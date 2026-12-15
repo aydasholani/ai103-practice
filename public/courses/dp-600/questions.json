@@ -576,7 +576,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-10.png",
+        "src": "./courses/dp-600/exhibit-19.png",
         "alt": "Power Query column profile for pickupLongitude"
       }
     ]
@@ -765,7 +765,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-12.png",
+        "src": "./courses/dp-600/exhibit-31.png",
         "alt": "Table relationship diagram for Company, Customer, Product and OrderItem"
       }
     ]
@@ -879,7 +879,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-15.png",
+        "src": "./courses/dp-600/exhibit-34.png",
         "alt": "Power Query applied steps and folding indicators"
       }
     ]
@@ -994,7 +994,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-18.png",
+        "src": "./courses/dp-600/exhibit-42.png",
         "alt": "Power Query preview showing VendorID and date columns"
       }
     ]
@@ -1301,7 +1301,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-24.png",
+        "src": "./courses/dp-600/exhibit-52.png",
         "alt": "Performance Analyzer exhibit showing a DirectQuery duration"
       }
     ]
@@ -2640,7 +2640,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-45.png",
+        "src": "./courses/dp-600/exhibit-96.png",
         "alt": "Power Query Editor display and column statistics"
       }
     ]
@@ -2739,7 +2739,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-48.png",
+        "src": "./courses/dp-600/exhibit-98.png",
         "alt": "Matplotlib output showing the tip amount histogram"
       }
     ]
@@ -3810,7 +3810,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-65.png",
+        "src": "./courses/dp-600/exhibit-133.png",
         "alt": "Semantic model properties and Direct Lake behavior"
       }
     ],
@@ -4972,7 +4972,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-96.png",
+        "src": "./courses/dp-600/exhibit-168.png",
         "alt": "Enterprise Data deployment pipeline screen with Development and Test stages"
       }
     ]
@@ -5044,7 +5044,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-98.png",
+        "src": "./courses/dp-600/exhibit-169.png",
         "alt": "Power Query Merge dialog and source columns"
       }
     ]
@@ -5108,7 +5108,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-99.png",
+        "src": "./courses/dp-600/exhibit-171.png",
         "alt": "Sharing settings for DBUser on Lakehouse1"
       }
     ]
@@ -5452,7 +5452,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-106.png",
+        "src": "./courses/dp-600/exhibit-178.png",
         "alt": "Expected KQL result showing previous meter readings and timestamps"
       }
     ]
@@ -5628,7 +5628,7 @@
     "media": [
       {
         "type": "image",
-        "src": "./courses/dp-600/exhibit-110.png",
+        "src": "./courses/dp-600/exhibit-183.png",
         "alt": "Power BI Desktop report and Value measure format settings"
       }
     ]
